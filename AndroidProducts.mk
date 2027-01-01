@@ -15,4 +15,7 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/omni_Griffin.mk
+    $(LOCAL_DIR)/fox_Griffin.mk
+
+COMMON_LUNCH_CHOICES := \
+    fox_Griffin-eng
