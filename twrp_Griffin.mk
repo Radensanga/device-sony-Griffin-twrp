@@ -14,7 +14,7 @@ PRODUCT_MANUFACTURER := Sony
 PRODUCT_RELEASE_NAME := Griffin
 
 # Security patch matching stock 55.2.C.3.21
-PRODUCT_PROPERTY_OVERRIDES += \
+PRODUCT_PROPERTY_OVERRIDES += \Bu
     ro.vendor.build.security_patch=2021-10-01
 
 # OrangeFox Specific Flags (Compact < 64MB + Indonesian Support)
