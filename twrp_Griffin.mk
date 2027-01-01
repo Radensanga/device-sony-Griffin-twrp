@@ -1,4 +1,5 @@
 # Inherit from common AOSP config
+$(call inherit-product, build/target/product/core_64_bit.mk)
 $(call inherit-product, build/target/product/base.mk)
 $(call inherit-product, vendor/twrp/config/common.mk)
 
