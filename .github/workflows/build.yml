@@ -23,23 +23,23 @@ jobs:
           git config --global user.email "radensanga@github.com"
           git config --global color.ui false
 
-      - name: Sync OrangeFox fox_11.0 Source
+      - name: Sync OrangeFox fox_12.1 Source
         run: |
-          mkdir -p ~/OrangeFox/fox_11.0
-          cd ~/OrangeFox/fox_11.0
-          repo init --depth=1 -u https://gitlab.com/OrangeFox/Manifest.git -b fox_11.0
+          mkdir -p ~/OrangeFox/fox_12.1
+          cd ~/OrangeFox/fox_12.1
+          repo init --depth=1 -u https://gitlab.com/OrangeFox/Manifest.git -b fox_12.1
           repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 
       - name: Clone & Clean Device Tree (Griffin)
         run: |
-          git clone -b android-9.0 https://github.com/Radensanga/device-sony-Griffin-twrp.git ~/OrangeFox/fox_11.0/device/sony/Griffin
-          rm -rf ~/OrangeFox/fox_11.0/device/sony/Griffin/recovery/root/sbin
-          rm -rf ~/OrangeFox/fox_11.0/device/sony/Griffin/recovery/root/vendor
-          rm -rf ~/OrangeFox/fox_11.0/device/sony/Griffin/recovery/root/system_root
+          git clone -b android-9.0 https://github.com/Radensanga/device-sony-Griffin-twrp.git ~/OrangeFox/fox_12.1/device/sony/Griffin
+          rm -rf ~/OrangeFox/fox_12.1/device/sony/Griffin/recovery/root/sbin
+          rm -rf ~/OrangeFox/fox_12.1/device/sony/Griffin/recovery/root/vendor
+          rm -rf ~/OrangeFox/fox_12.1/device/sony/Griffin/recovery/root/system_root
 
       - name: Build OrangeFox Recovery
         run: |
-          cd ~/OrangeFox/fox_11.0
+          cd ~/OrangeFox/fox_12.1
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true
           export FOX_BUILD_DEVICE=Griffin
@@ -49,14 +49,14 @@ jobs:
 
       - name: Check Output Size (Must <= 67108864 bytes)
         run: |
-          ls -lh ~/OrangeFox/fox_11.0/out/target/product/Griffin/recovery.img
-          stat -c %s ~/OrangeFox/fox_11.0/out/target/product/Griffin/recovery.img
+          ls -lh ~/OrangeFox/fox_12.1/out/target/product/Griffin/recovery.img
+          stat -c %s ~/OrangeFox/fox_12.1/out/target/product/Griffin/recovery.img
 
       - name: Upload OrangeFox Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: OrangeFox-R11.1-Griffin
           path: |
-            ~/OrangeFox/fox_11.0/out/target/product/Griffin/recovery.img
-            ~/OrangeFox/fox_11.0/out/target/product/Griffin/OrangeFox*.zip
+            ~/OrangeFox/fox_12.1/out/target/product/Griffin/recovery.img
+            ~/OrangeFox/fox_12.1/out/target/product/Griffin/OrangeFox*.zip
             
