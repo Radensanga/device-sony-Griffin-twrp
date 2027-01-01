@@ -1,5 +1,5 @@
 # Inherit from common AOSP config
-$(call inherit-product, build/target/product/embedded.mk)
+$(call inherit-product, build/target/product/base.mk)
 $(call inherit-product, vendor/twrp/config/common.mk)
 
 # Inherit device configuration
@@ -14,7 +14,7 @@ PRODUCT_MANUFACTURER := Sony
 PRODUCT_RELEASE_NAME := Griffin
 
 # Security patch matching stock 55.2.C.3.21
-PRODUCT_PROPERTY_OVERRIDES += \Bu
+PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.build.security_patch=2021-10-01
 
 # OrangeFox Specific Flags (Compact < 64MB + Indonesian Support)
