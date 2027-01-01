@@ -54,18 +54,18 @@ jobs:
           export LC_ALL="C"
           lunch twrp_Griffin-eng
           set -e
-          mka -j$(nproc) recoveryimage
+          mka -j$(nproc) bootimage
           
       - name: Check Output Size (Must <= 67108864 bytes)
         run: |
-          ls -lh ~/OrangeFox/fox_12.1/out/target/product/Griffin/recovery.img
-          stat -c %s ~/OrangeFox/fox_12.1/out/target/product/Griffin/recovery.img
+          ls -lh ~/OrangeFox/fox_12.1/out/target/product/Griffin/boot.img
+          stat -c %s ~/OrangeFox/fox_12.1/out/target/product/Griffin/boot.img
 
       - name: Upload OrangeFox Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: OrangeFox-R11.1-Griffin
           path: |
-            ~/OrangeFox/fox_12.1/out/target/product/Griffin/recovery.img
+            ~/OrangeFox/fox_12.1/out/target/product/Griffin/boot.img
             ~/OrangeFox/fox_12.1/out/target/product/Griffin/OrangeFox*.zip
             
