@@ -1,13 +1,13 @@
 # Inherit from common AOSP config
 $(call inherit-product, build/target/product/embedded.mk)
-$(call inherit-product, vendor/omni/config/common.mk)
+$(call inherit-product, vendor/twrp/config/common.mk)
 
 # Inherit device configuration
 $(call inherit-product, device/sony/Griffin/device.mk)
 
 # Device identifier
 PRODUCT_DEVICE := Griffin
-PRODUCT_NAME := fox_Griffin
+PRODUCT_NAME := twrp_Griffin
 PRODUCT_BRAND := Sony
 PRODUCT_MODEL := Xperia 1 (SOV40)
 PRODUCT_MANUFACTURER := Sony
