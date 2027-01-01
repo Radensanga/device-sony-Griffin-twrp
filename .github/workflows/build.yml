@@ -35,6 +35,7 @@ jobs:
         run: |
           git clone -b android-9.0 https://github.com/Radensanga/device-sony-Griffin-twrp.git ~/OrangeFox/fox_12.1/device/sony/Griffin
           rm -rf ~/OrangeFox/fox_12.1/device/sony/Griffin/recovery/root/sbin
+          rm -f ~/OrangeFox/fox_12.1/device/sony/Griffin/vendorsetup.sh
           rm -rf ~/OrangeFox/fox_12.1/device/sony/Griffin/recovery/root/vendor
           rm -rf ~/OrangeFox/fox_12.1/device/sony/Griffin/recovery/root/system_root
 
