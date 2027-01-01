@@ -1,0 +1,63 @@
+name: Build OrangeFox R11.1 Griffin
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build OrangeFox Recovery
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+
+    steps:
+      - name: Free Disk Space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get update
+          sudo apt-get install -y git-lfs ccache aria2 bc bison build-essential ccache curl flex g++-multilib gcc-multilib git gnupg gperf imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev liblz4-tool libncurses5 libncurses5-dev libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools xsltproc zip zlib1g-dev python-is-python3
+          df -h
+
+      - name: Configure Git
+        run: |
+          git config --global user.name "Radensanga"
+          git config --global user.email "radensanga@github.com"
+          git config --global color.ui false
+
+      - name: Sync OrangeFox fox_11.0 Source
+        run: |
+          mkdir -p ~/OrangeFox
+          cd ~/OrangeFox
+          git clone https://gitlab.com/OrangeFox/sync.git
+          cd sync
+          ./orangefox_sync.sh --branch 11.0 --path ~/OrangeFox/fox_11.0
+
+      - name: Clone & Clean Device Tree (Griffin)
+        run: |
+          git clone -b android-9.0 https://github.com/Radensanga/device-sony-Griffin-twrp.git ~/OrangeFox/fox_11.0/device/sony/Griffin
+          rm -rf ~/OrangeFox/fox_11.0/device/sony/Griffin/recovery/root/sbin
+          rm -rf ~/OrangeFox/fox_11.0/device/sony/Griffin/recovery/root/vendor
+          rm -rf ~/OrangeFox/fox_11.0/device/sony/Griffin/recovery/root/system_root
+
+      - name: Build OrangeFox Recovery
+        run: |
+          cd ~/OrangeFox/fox_11.0
+          source build/envsetup.sh
+          export ALLOW_MISSING_DEPENDENCIES=true
+          export FOX_BUILD_DEVICE=Griffin
+          export LC_ALL="C"
+          lunch fox_Griffin-eng
+          mka recoveryimage
+
+      - name: Check Output Size (Must <= 67108864 bytes)
+        run: |
+          ls -lh ~/OrangeFox/fox_11.0/out/target/product/Griffin/recovery.img
+          stat -c %s ~/OrangeFox/fox_11.0/out/target/product/Griffin/recovery.img
+
+      - name: Upload OrangeFox Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrangeFox-R11.1-Griffin
+          path: |
+            ~/OrangeFox/fox_11.0/out/target/product/Griffin/recovery.img
+            ~/OrangeFox/fox_11.0/out/target/product/Griffin/OrangeFox*.zip
+            
