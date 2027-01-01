@@ -15,7 +15,7 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/fox_Griffin.mk
+    $(LOCAL_DIR)/twrp_Griffin.mk
 
 COMMON_LUNCH_CHOICES := \
     twrp_Griffin-eng
