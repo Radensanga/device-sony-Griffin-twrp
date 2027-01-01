@@ -25,11 +25,10 @@ jobs:
 
       - name: Sync OrangeFox fox_11.0 Source
         run: |
-          mkdir -p ~/OrangeFox
-          cd ~/OrangeFox
-          git clone https://gitlab.com/OrangeFox/sync.git
-          cd sync
-          bash orangefox_sync.sh --branch 11.0 --path ~/OrangeFox/fox_11.0
+          mkdir -p ~/OrangeFox/fox_11.0
+          cd ~/OrangeFox/fox_11.0
+          repo init --depth=1 -u https://gitlab.com/OrangeFox/Manifest.git -b fox_11.0
+          repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 
       - name: Clone & Clean Device Tree (Griffin)
         run: |
