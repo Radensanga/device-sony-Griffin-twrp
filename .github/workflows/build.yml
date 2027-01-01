@@ -46,7 +46,7 @@ jobs:
           export ALLOW_MISSING_DEPENDENCIES=true
           export FOX_BUILD_DEVICE=Griffin
           export LC_ALL="C"
-          lunch fox_Griffin-eng
+          lunch twrp_Griffin-eng
           mka recoveryimage
 
       - name: Check Output Size (Must <= 67108864 bytes)
